@@ -11,7 +11,7 @@ on:
 jobs:
   build:
     # macos-latest 始终可用；想固定 iOS 18 SDK 可改成 macos-15
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 30
 
     steps:
