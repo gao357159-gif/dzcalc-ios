@@ -1,0 +1,45 @@
+name: ios-unsigned-ipa
+
+# 公开仓库的 macOS runner 免费，未签名构建不需要 Apple 账号
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+
+jobs:
+  build:
+    # macos-latest 始终可用；想固定 iOS 18 SDK 可改成 macos-15
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 显示工具链版本
+        run: |
+          xcodebuild -version
+          node -v
+          npm -v
+
+      - name: 安装 npm 依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 准备 iOS 工程（生成 / 同步 / 图标 / 补丁）
+        run: bash scripts/prepare_ios.sh
+
+      - name: 编译并打包未签名 ipa
+        run: bash scripts/build_unsigned_ipa.sh
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dzcalc-unsigned-ipa
+          path: build/*.ipa
+          if-no-files-found: error
+          retention-days: 14

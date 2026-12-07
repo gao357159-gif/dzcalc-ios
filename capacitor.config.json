@@ -1,0 +1,15 @@
+{
+  "appId": "com.dzcalc.app2026",
+  "appName": "丁真计算器",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.vinoworld.shop",
+    "cleartext": false,
+    "allowNavigation": ["www.vinoworld.shop", "vinoworld.shop"]
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

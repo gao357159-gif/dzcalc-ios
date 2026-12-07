@@ -1,0 +1,20 @@
+{
+  "name": "dzcalc-webwrap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "丁真计算器 — Capacitor 远程 URL 套壳 + 未签名 IPA 构建",
+  "scripts": {
+    "add:ios": "cap add ios",
+    "sync": "cap sync ios",
+    "open:ios": "cap open ios",
+    "prepare:ios": "bash scripts/prepare_ios.sh",
+    "build:ipa": "bash scripts/build_unsigned_ipa.sh"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
